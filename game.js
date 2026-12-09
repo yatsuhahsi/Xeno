@@ -5,7 +5,7 @@ import {firebaseConfig} from './firebase-config.js';
 import {NAMES,EFFECT,arr,uid,lobby,normalize,act,views,timeout} from './engine.js?v=2.15';
 import {newMemory,observe,decideWeak,model} from './cpu.js?v=2.17';
 import {standardRequest,standardAction,trivialAction,debugHostReady,debugCardRank,debugSnapshotRequest,debugHostPlayer,debugHostRanks} from './cpu-standard.js?v=2.10';
-import {CPU_LIMIT_MS,THINKING_MS,newTurnBudget,budgetFor,charge,debugAttempt,reservedRoom} from './cpu-runtime.js?v=2.17';
+import {CPU_LIMIT_MS,THINKING_MS,newTurnBudget,budgetFor,charge,debugAttempt,reservedRoom} from './cpu-runtime.js?v=2.18';
 let cpuWorker=null,warmWorker=null,cpuSerial=0,cpuThinking=false,cpuTimers=[],cpuBudget=newTurnBudget(),cpuChargeStart=null;
 let cpuDebug={enabled:localStorage.getItem('xenoDebugCPU')==='1',failures:0},cpuDebugLatest=null,cpuDebugLines=[],cpuDebugRound='',debugWorker=null,debugRequestKey='',debugSnapshot=null,debugSeq=0,debugUpdatedAt='';
 function clearDebugSnapshot(){debugWorker?.terminate();debugWorker=null;debugRequestKey='';debugSnapshot=null;debugUpdatedAt='';debugSeq++;}
