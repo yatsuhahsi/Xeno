@@ -181,3 +181,18 @@
  #table .seat.left .player-name,#table .seat.right .player-name{max-width:100%;padding-inline:3px}
  .mobile-table-typing #table{height:auto;min-height:340px}
 }
+
+/* v2.13: optional narrow side list; reserve layout space rather than cover the table. */
+#tableLayout{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:6px;min-width:0}
+#tableLayout.with-card-counts{grid-template-columns:clamp(54px,8vw,84px) minmax(0,1fr)}
+#tableLayout #table{min-width:0}
+#cardCountPanel{min-width:0;padding:4px;background:#17231c;border:1px solid #806e48;border-radius:8px;align-self:stretch}
+.card-count-head{display:flex;align-items:center;justify-content:space-between;gap:2px;color:#dfc58b;font-size:11px;margin-bottom:4px}
+#cardCountClose{font-size:13px;line-height:1;padding:3px 5px}
+#cardCountList{display:grid;grid-template-columns:1fr;gap:3px}
+.card-count-row{display:flex;align-items:center;justify-content:space-between;gap:2px;min-width:0}
+.card-count-image{width:clamp(21px,3vw,34px);aspect-ratio:280/396;object-fit:contain;border-radius:3px;display:block;flex-shrink:0}
+.card-count-value{white-space:nowrap;color:#f4dfac;font-size:clamp(11px,1.5vw,15px);font-variant-numeric:tabular-nums}
+.card-count-row.zero .card-count-image{opacity:.4}
+.card-count-row.zero .card-count-value{color:#a6a79e}
+@media(max-width:600px){#tableLayout.with-card-counts{grid-template-columns:54px minmax(0,1fr);gap:3px}#cardCountPanel{padding:3px}#tableLayout.with-card-counts #table{column-gap:3px;padding-inline:3px}#tableLayout.with-card-counts #center{gap:3px;padding:1px}#tableLayout.with-card-counts #deck img{width:42px}#tableLayout.with-card-counts #reserve img{width:28px}#tableLayout.with-card-counts #reserve{width:40px}#tableLayout.with-card-counts .seat.left .hand,#tableLayout.with-card-counts .seat.right .hand{--card:clamp(24px,8vw,36px)}}
