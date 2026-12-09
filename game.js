@@ -2,7 +2,7 @@ import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase
 import {getAuth,onAuthStateChanged,signInAnonymously} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {getDatabase,ref,get,set,update,onValue,onDisconnect,runTransaction,serverTimestamp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js';
 import {firebaseConfig} from './firebase-config.js';
-import {NAMES,EFFECT,arr,uid,lobby,normalize,act,views,timeout} from './engine.js?v=2.15';
+import {NAMES,EFFECT,arr,uid,lobby,normalize,act,views,timeout} from './engine.js?v=2.19';
 import {newMemory,observe,decideWeak,model} from './cpu.js?v=2.17';
 import {standardRequest,standardAction,trivialAction,debugHostReady,debugCardRank,debugSnapshotRequest,debugHostPlayer,debugHostRanks} from './cpu-standard.js?v=2.10';
 import {CPU_LIMIT_MS,THINKING_MS,newTurnBudget,budgetFor,charge,debugAttempt,reservedRoom} from './cpu-runtime.js?v=2.18';
@@ -30,7 +30,7 @@ function cpuDecision(v,u,session,token,done){
  if(remaining<=0){complete(null,planned||trivial||weak(),'時間上限');return;}
  if(!request.trace.length){complete(null,trivial||weak(),'旧ルーム：軽量判断');return;}
  try{
-  worker=warmWorker??=new Worker(new URL('./cpu-worker.js?v=2.10',import.meta.url));cpuWorker=worker;cpuChargeStart=started;
+  worker=warmWorker??=new Worker(new URL('./cpu-worker.js?v=2.19',import.meta.url));cpuWorker=worker;cpuChargeStart=started;
   worker.onmessage=({data})=>{if(data.id!==id||cpuSerial!==id)return;if(data.error){console.warn('標準CPU:',data.error);if(!baseAction)toast('標準CPUの読み込み／判断に失敗。軽量判断で続行します。');complete(base,baseAction,'軽量判断',true);return;}const a=standardAction(data.result,p,own,u);if(data.stage==='fallback'){if(a){base=data.result;baseAction=a;}return;}if(data.result?.warning)console.warn('標準CPU:',data.result.warning);complete(a?data.result:base,a||baseAction,data.result?.timedOut?'時間上限':data.result?.warning?'基本評価':'標準');};
   worker.onerror=e=>{console.warn('標準CPU worker:',e.message);if(!baseAction)toast('標準CPUを起動できません。軽量判断で続行します。');complete(base,baseAction,'軽量判断',true)};
   const cap=Math.max(1,remaining-(p.phase==='sage'||p.phase==='play'?200:0));
@@ -73,7 +73,7 @@ function refreshDebugSnapshot(force=false){
  const request=debugSnapshotRequest(p,own,u,state.cpuTrace?.[u]);
  if(!request.trace.length){finish({message:'観測履歴がありません。新しい対戦を開始してください。'});return;}
  try{
-  const worker=debugWorker??=new Worker(new URL('./cpu-worker.js?v=2.10',import.meta.url));
+  const worker=debugWorker??=new Worker(new URL('./cpu-worker.js?v=2.19',import.meta.url));
   const valid=()=>id===debugSeq&&debugHostPlayer(cpuDebug.enabled,host,pub,state,me)===u&&debugRequestKey===key&&debugStateKey()===key;
   worker.onmessage=({data})=>{if(data.id!==id||!valid())return;finish(data.error||data.result?.error?{message:'推測の取得に失敗：'+(data.error||data.result.error)}:data.result);renderDebugHand();scheduleRender()};
   worker.onerror=()=>{if(valid()){finish({message:'推測表示の読み込みに失敗しました。更新ボタンで再試行できます。'});renderDebugHand();scheduleRender()}worker.terminate();if(debugWorker===worker)debugWorker=null;};
