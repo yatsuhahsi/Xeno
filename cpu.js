@@ -42,7 +42,7 @@ export function observe(mem,pub,priv,u,infer=true){
   }
   if(infer&&e.type==='use')inferPlay(mem,old,pub,e,u);
   if(e.type==='guessResult'&&!e.hit&&e.to===other){const h=oh[0];if(h){const w=weights[h.id]||Array(11).fill(1);w[e.n]=0;weights[h.id]=w;}}
-  if(e.type==='guessResult'&&!e.hit&&e.from===other&&oh.length===1){const h=oh[0];const w=weights[h.id]||Array(11).fill(1);if(!mem.known[h.id])w[e.n]*=.75;weights[h.id]=w;}
+  if(infer&&e.type==='guessResult'&&e.from===other&&oh.length===1){const h=oh[0];const w=weights[h.id]||Array(11).fill(1);if(!mem.known[h.id])w[e.n]*=e.n>=9?.05:.25;weights[h.id]=w;}
   if(e.type==='guessResult'&&e.from===u&&!e.hit)mem.signal={id:priv.hand[0]?.id,n:e.n};
  }
  if(pub.phase!=='play'&&pub.phase!=='pick'&&pub.phase!=='shuffleAsk'){mem.ownMix=[];mem.otherMix=[];}
@@ -128,7 +128,7 @@ function inferPlay(mem,old,pub,e,u){
  const max=Math.max(...next);if(max>0)mem.belief[c.id]=next.map(x=>x/max);
 }
 
-function model(pub,priv,u,mem){const pool=counts.slice();const take=n=>{if(n)pool[n]=Math.max(0,pool[n]-1)};for(const p of Object.values(pub.players))for(const n of p.discard)take(n);for(const c of priv.hand)take(c.n);for(const n of priv.choices||[])take(n);for(const [v,p] of Object.entries(pub.players))if(v!==u)for(const c of p.hand)take(c.n||mem.known[c.id]);const d=dist(pool);return {pool,d,of:c=>{const n=c.n||mem.known[c.id];return n?[{n,p:1}]:d}}}
+function model(pub,priv,u,mem){const pool=counts.slice();const take=n=>{if(n)pool[n]=Math.max(0,pool[n]-1)};for(const p of Object.values(pub.players))for(const n of p.discard)take(n);for(const c of priv.hand)take(c.n);for(const n of priv.choices||[])take(n);for(const [v,p] of Object.entries(pub.players))if(v!==u)for(const c of p.hand)take(c.n||mem.known[c.id]);const d=dist(pool);return {pool,d,of:c=>{const n=c.n||mem.known[c.id];if(n)return [{n,p:1}];const b=mem.belief?.[c.id];if(!b)return d;const w=pool.map((v,i)=>v*(b[i]??1));return w.some(v=>v>0)?dist(w):d}}}
 const prob=(d,f)=>sum(d,x=>x.p*(f(x.n)?1:0));
 const avg=(d,f)=>sum(d,x=>x.p*f(x.n));
 export function rank(pub,priv,u,mem){const p=pub.players[u],opp=pub.order.filter(v=>v!==u&&pub.players[v].alive),m=model(pub,priv,u,mem),ds=v=>m.of(pub.players[v].hand[0]||{}),used=n=>sum(Object.values(pub.players),p=>p.discard.filter(x=>x===n).length),last=pub.remaining===0;
