@@ -155,3 +155,29 @@
 #deck.empty img{opacity:.35}
 .choosing-target #center{opacity:1}
 .choosing-target #reserve,.choosing-target #deck img{opacity:.2}
+
+/* v2.12: separate the central deck from every player's discard area. */
+#table{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto minmax(112px,1fr) auto;align-items:center;column-gap:10px;row-gap:12px;padding:12px;height:auto;min-height:clamp(460px,69vh,690px);border-radius:24px}
+#seats{display:contents}
+#center{position:relative;grid-column:2;grid-row:2;left:auto;top:auto;transform:none;justify-self:center;align-self:center;gap:10px;padding:4px;z-index:1;pointer-events:none}
+#reserve{width:calc(clamp(34px,5vw,55px)*1.42)}
+#table .seat{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:100%;min-width:0;align-self:center;justify-self:center}
+#table .seat.top{grid-column:1/-1;grid-row:1;max-width:650px}
+#table .seat.bottom{grid-column:1/-1;grid-row:3;max-width:650px}
+#table .seat.left{grid-column:1;grid-row:2}
+#table .seat.right{grid-column:3;grid-row:2}
+#table .discards{width:100%;max-width:100%;flex-wrap:wrap;gap:3px;justify-content:center;min-height:39px}
+#table .discard{margin:0;flex:0 0 auto}
+#table .seat.dead .discards{opacity:1}
+#table .seat.dead{opacity:1}
+#table .seat.dead .hand,#table .seat.dead .player-name{opacity:.48}
+#targetPrompt{position:relative;grid-column:2;grid-row:2;left:auto;top:auto;transform:none;justify-self:center;align-self:center;max-width:100%;z-index:4}
+#effectLayer{position:absolute;inset:0}
+@media(max-width:600px){
+ #table{min-height:470px;height:auto;padding:8px 5px;column-gap:5px;row-gap:8px;border-radius:18px}
+ #center{gap:5px;padding:2px}
+ #table .seat.left .hand,#table .seat.right .hand{--card:clamp(30px,10vw,45px)}
+ #table .seat.left .discard,#table .seat.right .discard{width:clamp(20px,6vw,30px)}
+ #table .seat.left .player-name,#table .seat.right .player-name{max-width:100%;padding-inline:3px}
+ .mobile-table-typing #table{height:auto;min-height:340px}
+}
