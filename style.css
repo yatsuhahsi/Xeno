@@ -139,3 +139,11 @@
 
 /* Keep the original hand stable; the overlay alone animates the incoming card. */
 .hand .cardimg.draw-pending{transition:none!important;pointer-events:none;visibility:hidden}.draw-flight{transform-origin:center;border-radius:6px;object-fit:fill;will-change:transform,opacity;filter:drop-shadow(0 6px 9px #0009)}
+
+/* v2.10: keep the choice toggle at the same position while viewing the board. */
+.board-toggle{display:block;min-height:34px;margin:0 auto 8px;position:sticky;top:0;z-index:2;background:#27382c;color:#f4e1b6;min-width:130px}
+.choice-popup.reviewing{background:transparent!important;border-color:transparent!important;box-shadow:none!important;pointer-events:none;scrollbar-width:none}
+.choice-popup.reviewing>*:not(.board-toggle){visibility:hidden!important;pointer-events:none!important}
+.choice-popup.reviewing .board-toggle{visibility:visible;pointer-events:auto;box-shadow:0 2px 10px #0009}
+.board-review .hand{pointer-events:none}.board-review .hand img{pointer-events:none}
+.use-flight{object-fit:contain;border-radius:5px;z-index:45}
