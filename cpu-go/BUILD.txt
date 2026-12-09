@@ -1,0 +1,8 @@
+XENO v2.7 browser CPU — Go v0.26 + browser bridge
+Go 1.23.2で作成。ルートで以下を実行。
+GOOS=js GOARCH=wasm go build -o cpu-standard.wasm .
+同じGoバージョンの GOROOT/misc/wasm/wasm_exec.js を使用。
+Goランタイムのライセンスも同梱すること。
+通常の go build で元のシミュレーターをビルド可能。
+ネイティブの --browser-json / --browser-lines はブラウザ観測JSONの検証用。
+本番CPUの数値設定は変更していない。browser_bridge.go と browser_wasm.go が移植部分。

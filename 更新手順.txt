@@ -1,0 +1,21 @@
+XENO v2.19 標準CPU更新用
+
+GitHub main に新CPUを優先する読み込み処理と兵士の的中時の観測記録を反映済み。
+このZIPを展開し、cpu-standard-v219.wasm をリポジトリ直下（index.html と同じ階層）にアップロードしてください。
+旧 cpu-standard.wasm は削除しないでください。新ファイルが404の場合は旧CPUを利用します。
+Goソースを保管する場合、cpu-go フォルダも同じ階層にアップロードしてください。
+
+変更：兵士の指定数字の推測重みを1～8は0.25倍、9・10は0.05倍。確定情報は優先。
+OLD3の設定値と、Go WASMの既存ランタイム（Go 1.23.2）を維持。CPU考慮時間20秒はGitHub側で設定済み。
+
+再ビルド：Go 1.23.2 を使用。cpu-go ディレクトリで
+GOOS=js GOARCH=wasm go build -trimpath -ldflags='-s -w' -o ../cpu-standard-v219.wasm .
+Windows PowerShell の場合：
+$env:GOOS='js'; $env:GOARCH='wasm'
+go build -trimpath -ldflags='-s -w' -o ../cpu-standard-v219.wasm .
+Remove-Item Env:GOOS, Env:GOARCH
+
+検証：兵士補正の単体テストと新旧WASMのNode.js呼び出し確認済み。
+全体の長時間回帰テスト・勝率比較・実機対戦テストは未完了。
+
+SHA256: e3397828bab1ab366c7f1c91a9582a6ab87211f1f091ee8d6345a777a0eeab8d
