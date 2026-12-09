@@ -125,3 +125,17 @@
 #cpuDebugPanel[hidden],#cpuDebugChat[hidden]{display:none!important}
 .solo-mode.debug-cpu .chat{display:block!important}.solo-mode.debug-cpu #chatForm,.solo-mode.debug-cpu #phrases,.solo-mode.debug-cpu .chat .live-chat{display:none!important}
 .cpu-belief{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px}.cpu-belief-item{display:flex;justify-content:space-between;gap:6px;font-variant-numeric:tabular-nums}.cpu-debug-line{font-size:.85rem;margin:4px 0;overflow-wrap:anywhere}#cpuDebugPanel h3,#cpuDebugChat h3{margin:0 0 8px;font-size:1rem}
+
+#cpuDebugPanel .cpu-belief-title{margin:14px 0 5px;font-size:.95rem;border-top:1px solid #ffffff22;padding-top:10px}
+#cpuDebugPanel .cpu-belief-note{margin:4px 0 8px;font-size:.8rem;line-height:1.5}
+.cpu-debug-actual{font-weight:700;margin:8px 0;color:#ffe1a0;overflow-wrap:anywhere}
+
+/* Persistent numeric hand in debug 1v1; never part of selectable card UI. */
+#cpuDebugHand[hidden]{display:none!important}
+#cpuDebugHand{position:sticky;top:0;z-index:75;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 10px;margin:5px 0;background:#222c24;border:1px solid #806e48;border-radius:8px;color:#ffe1a0}
+#cpuDebugRanks{font-size:1.15em;font-variant-numeric:tabular-nums;letter-spacing:.05em}
+#cpuDebugRefresh,.cpu-debug-refresh{padding:5px 10px;font-size:.85rem;min-height:32px;white-space:nowrap}
+#cpuDebugRefreshStatus{color:#e3d5b9;font-size:.75rem}
+
+/* Keep the original hand stable; the overlay alone animates the incoming card. */
+.hand .cardimg.draw-pending{transition:none!important;pointer-events:none;visibility:hidden}.draw-flight{transform-origin:center;border-radius:6px;object-fit:fill;will-change:transform,opacity;filter:drop-shadow(0 6px 9px #0009)}

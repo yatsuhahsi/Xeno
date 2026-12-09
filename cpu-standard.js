@@ -23,3 +23,28 @@ export function trivialAction(pub,priv,u){const token=pub.token;switch(pub.phase
  case 'pick':if(pub.effect===5){const h=arr(pub.players[pub.target].hand);const n=new Uint32Array(1);crypto.getRandomValues(n);return h.length?{type:'pick',id:h[n[0]%h.length].id,token}:null;}break;
  case 'play':if(arr(priv.hand).filter(c=>c.n!==10).length===1)return {type:'play',id:arr(priv.hand).find(c=>c.n!==10).id,token};break;
  }return null;}
+
+// UI only: use the matching host snapshot, never alter the public view.
+export function debugHostReady(enabled,host,pub,state,me){
+ const order=arr(pub?.order);
+ return !!(enabled&&host&&state&&pub&&order.length===2&&pub.players?.[me]&&!pub.players[me].cpuLevel&&order.some(u=>u!==me&&pub.players[u]?.cpuLevel)&&state.round===pub.round&&state.token===pub.token&&Number(state.revision||0)===Number(pub.revision||0));
+}
+export function debugCardRank(active,state,u,c){
+ return active?(arr(state?.players?.[u]?.hand).find(x=>x.id===c.id)?.n??c.n):c.n;
+}
+export function debugSnapshotRequest(pub,priv,u,trace){
+ return {...standardRequest(pub,priv,u,trace),phase:'debug',debugPhase:pub.phase,fast:true,budgetMS:100};
+}
+
+// Debug-only host snapshot. Unlike public card rendering, this is not ID- or
+// revision-dependent. A stale public round may not reveal a different round.
+export function debugHostPlayer(enabled,host,pub,state,me){
+ const order=arr(pub?.order),local=arr(state?.order);
+ if(!enabled||!host||!pub||!state||pub.phase==='lobby'||state.phase==='lobby'||order.length!==2||local.length!==2||state.round!==pub.round||!order.every(u=>local.includes(u))||!pub.players?.[me]||pub.players[me].cpuLevel||!state.players?.[me]||state.players[me].cpuLevel)return null;
+ const u=order.find(x=>x!==me);
+ return pub.players?.[u]?.cpuLevel&&state.players?.[u]?.cpuLevel?u:null;
+}
+export function debugHostRanks(enabled,host,pub,state,me){
+ const u=debugHostPlayer(enabled,host,pub,state,me);
+ return u===null?null:arr(state.players[u].hand).map(c=>c.n).filter(n=>Number.isInteger(n)&&n>=1&&n<=10).sort((a,b)=>a-b);
+}
