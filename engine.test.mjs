@@ -12,3 +12,7 @@ s=scenario(1,9,[3,2],{revolution:true});s.players[b].discard=[1];op(s,a,'play',{
 s=scenario(9,10,[3,2]);op(s,a,'play',{id:'use'});op(s,a,'target',{target:b});op(s,a,'pick',{id:'old'});assert(!s.players[b].alive);assert.equal(s.reserve,7);
 s=scenario(6,9,[3,2],{noble:true});op(s,a,'play',{id:'use'});op(s,a,'target',{target:b});op(s,b,'ack');assert.equal(s.phase,'duel');op(s,a,'ack');assert(s.players[a].alive&&s.players[b].alive);
 console.log('3000 randomized games + targeted cases passed',counts);
+
+// Both advanced models must retain their identity and independent trace.
+for(const level of ['strong','new1']){const s=lobby(a,'A',{noble:true,revolution:false,seconds:30});op(s,a,'addCPU',{level,id:'cpu-opponent'});op(s,a,'start');assert.equal(s.players['cpu-opponent'].cpuLevel,level);assert(s.cpuTrace['cpu-opponent'].length>0);assert.equal(views(s).public.players['cpu-opponent'].cpuLevel,level);}
+{const s=lobby(a,'A',{noble:false,revolution:false,seconds:30});op(s,a,'addCPU',{level:'new1',id:'cpu-opponent'});act(s,b,{type:'join',name:'B'});op(s,a,'start');assert.equal(s.players['cpu-opponent'].cpuLevel,'weak');assert(s.players['cpu-opponent'].name.includes('（弱）'));assert.deepEqual(s.cpuTrace,{});}
