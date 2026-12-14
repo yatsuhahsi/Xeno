@@ -221,7 +221,7 @@
 .mobile-layout .mobile-table-chat .live-chat-lines{height:auto;min-height:16px;grid-template-rows:none;gap:0}
 .mobile-layout .mobile-table-chat .live-chat-line{padding:1px 0;font-size:11px;line-height:1.2}
 .mobile-layout .mobile-table-chat .chat-empty{padding:0;font-size:11px}
-.mobile-layout .seat .bubble{display:none}
+/* v2.21: restore seat chat on mobile as well as desktop. */
 .mobile-layout .choice-open .mobile-table-chat{display:none}
 .mobile-layout .mobile-table-chat .chat-history-button{padding:2px 6px}
 .mobile-layout #tableLayout.with-card-counts #table{column-gap:5px;padding-inline:5px}
@@ -233,3 +233,7 @@
 .mobile-table-typing .chat{position:static;transform:none;width:auto;box-shadow:none}
 .mobile-table-typing .mobile-table-chat{display:none}
 @media(max-width:360px){.mobile-layout .card-count-image{width:min(100%,19px)}}
+
+/* v2.21: chat immediately outside each discard row, never over cards. */
+#table .seat .bubble{position:relative;inset:auto;display:block;flex:0 0 auto;align-self:center;max-width:min(100%,340px);width:max-content;min-width:0;margin:0;padding:5px 9px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere;pointer-events:none;text-align:center;z-index:2}
+.mobile-layout #table .seat .bubble{max-width:min(100%,240px);font-size:11px;padding:3px 6px;line-height:1.25}
