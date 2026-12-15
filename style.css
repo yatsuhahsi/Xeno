@@ -237,3 +237,12 @@
 /* v2.21: chat immediately outside each discard row, never over cards. */
 #table .seat .bubble{position:relative;inset:auto;display:block;flex:0 0 auto;align-self:center;max-width:min(100%,340px);width:max-content;min-width:0;margin:0;padding:5px 9px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere;pointer-events:none;text-align:center;z-index:2}
 .mobile-layout #table .seat .bubble{max-width:min(100%,240px);font-size:11px;padding:3px 6px;line-height:1.25}
+
+/* v2.22: reserve a constant chat slot; messages never resize the board. */
+#table .seat{--bubble-slot:42px;padding-bottom:var(--bubble-slot)}
+#table .seat.bottom{padding-bottom:0;padding-top:var(--bubble-slot)}
+#table .seat .bubble{position:absolute;inset:auto;bottom:0;left:50%;transform:translateX(-50%);max-height:var(--bubble-slot);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;box-sizing:border-box}
+#table .seat.bottom .bubble{bottom:auto;top:0}
+.mobile-layout #table .seat{--bubble-slot:34px}
+.mobile-layout .mobile-table-chat .live-chat-lines{height:30px;min-height:30px;grid-template-rows:repeat(2,15px);gap:0;overflow:hidden}
+.mobile-layout .mobile-table-chat .live-chat-line,.mobile-layout .mobile-table-chat .chat-empty{min-height:0;max-height:15px;overflow:hidden;white-space:nowrap}
