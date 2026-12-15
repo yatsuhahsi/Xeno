@@ -246,3 +246,11 @@
 .mobile-layout #table .seat{--bubble-slot:34px}
 .mobile-layout .mobile-table-chat .live-chat-lines{height:30px;min-height:30px;grid-template-rows:repeat(2,15px);gap:0;overflow:hidden}
 .mobile-layout .mobile-table-chat .live-chat-line,.mobile-layout .mobile-table-chat .chat-empty{min-height:0;max-height:15px;overflow:hidden;white-space:nowrap}
+
+/* v2.23: persistent latest messages, without changing board height. */
+#game > .mobile-table-chat,.mobile-layout #game > .mobile-table-chat{display:block;visibility:visible;position:static;margin:3px 0;padding:3px 6px;min-width:0}
+#game > .mobile-table-chat .live-chat-lines{height:36px;min-height:36px;grid-template-rows:repeat(2,18px);overflow:hidden;gap:0}
+#game > .mobile-table-chat .live-chat-line,#game > .mobile-table-chat .chat-empty{font-size:12px;line-height:16px;padding:0;min-height:0;max-height:18px;overflow:hidden}
+#game > .mobile-table-chat .live-chat-line span{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.chat .mobile-compose-chat{display:none}
+.solo-mode #game > .mobile-table-chat{display:none!important}
